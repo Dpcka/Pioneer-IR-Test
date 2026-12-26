@@ -39,6 +39,30 @@ add("Formats",frames(0xA55A7A85L,0xA55A10EFL));
 add("iPod",frames(0xA55A7986L,0xA55AD32CL));
 add("Sleep",frames(0xA55A12EDL,0xA55A12EDL));
 add("Tuner tools",frames(0x25DA1AE5L,0x25DA1AE5L));
+ // Cross-model codes: VSX-92TXH and VSX-1016TXV published IR lists.
+add("Audio Parameter (test)",frames(0xa55a5aa5L,0xa55a53acL));
+add("Return (test)",frames(0xa55aba45L,0xa55a906fL));
+add("System Setup (test)",frames(0xa55ad926L,0xa55a6b94L));
+add("Bass + (test)",frames(0xa55aea15L,0xa55a00ffL));
+add("Bass − (test)",frames(0xa55aea15L,0xa55a807fL));
+add("Treble + (test)",frames(0xa55aea15L,0xa55a40bfL));
+add("Treble − (test)",frames(0xa55aea15L,0xa55ac03fL));
+add("CH Select (test)",frames(0xa55a6a95L,0xa55a20dfL));
+add("CH Level + (test)",frames(0xa55a42bdL,0xa55ae01fL));
+add("CH Level − (test)",frames(0xa55a827dL,0xa55ae01fL));
+add("Tone (test)",frames(0xa55aea15L,0xa55a03fcL));
+add("Standard (test)",frames(0xa55a7a85L,0xa55a10efL));
+add("Signal Select (test)",frames(0xa55a6a95L,0xa55ac03fL));
+add("Midnight (test)",frames(0xa55af906L,0xa55ad32cL));
+add("Phase (test)",frames(0xa55a5aa5L,0xa55ad32cL));
+add("Sound Retriever (test)",frames(0xa55a5aa5L,0xa55ab34cL));
+add("SB CH (test)",frames(0xa55af906L,0xa55a2bd4L));
+add("Dimmer (test)",frames(0xa55a6a95L,0xa55a609fL));
+add("Speakers (test)",frames(0xa55a6a95L,0xa55a00ffL));
+add("MCACC position (test)",frames(0xa55a5aa5L,0xa55a33ccL));
+add("Input Select (test)",frames(0xa55aaa55L,0xa55aaa55L));
+add("Multi In (test)",frames(0xa55a7a85L,0xa55a609fL));
+add("Pure Direct (test)",frames(0xa55a59a6L,0xa55aa35cL));
  }
  int[] frames(long... words){int[] a=new int[68*words.length];int p=0;for(long w:words){a[p++]=8568;a[p++]=4251;for(int i=31;i>=0;i--){a[p++]=550;a[p++]=((w>>>i)&1)==1?1587:532;}a[p++]=550;a[p++]=26000;}return a;}
  int[] derive(int[] source,int xor){int[] a=source.clone(); for(int base=0;base<a.length;base+=68){for(int bit=0;bit<8;bit++){if((xor&(1<<bit))!=0){for(int offset:new int[]{16,24}){int i=base+3+2*(offset+bit);a[i]=a[i]>1000?532:1587;}}}}return a;}
